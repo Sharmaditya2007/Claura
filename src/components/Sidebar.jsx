@@ -13,12 +13,12 @@ import {
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'exercises', label: '6 Exercises', icon: Dumbbell },
-  { id: 'speaking', label: 'Speaking Practice', icon: Mic },
-  { id: 'feedback', label: 'Smart Feedback', icon: Sparkles },
-  { id: 'lessons', label: 'Structured Lessons', icon: BookOpen },
-  { id: 'progress', label: 'My Progress', icon: BarChart3 },
-  { id: 'saved', label: 'Saved & Profile', icon: Bookmark },
+  { id: 'exercises', label: 'Exercises', icon: Dumbbell },
+  { id: 'speaking', label: 'Speaking', icon: Mic },
+  { id: 'feedback', label: 'Feedback', icon: Sparkles },
+  { id: 'lessons', label: 'Lessons', icon: BookOpen },
+  { id: 'progress', label: 'Progress', icon: BarChart3 },
+  { id: 'saved', label: 'Saved', icon: Bookmark },
 ];
 
 export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileOpen }) {
@@ -51,7 +51,7 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-full w-64 bg-[#050505]/90 backdrop-blur-2xl border-r border-zinc-800/80 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed top-0 left-0 z-40 h-full w-60 bg-[#050505]/90 backdrop-blur-2xl border-r border-zinc-800/80 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -59,10 +59,7 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
           <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center font-bold text-black text-sm tracking-tight shadow-[0_0_24px_rgba(255,255,255,0.18)]">
             CL
           </div>
-          <div>
-            <div className="font-semibold text-white tracking-tight leading-none">Clario</div>
-            <div className="text-[11px] text-zinc-500 mt-1">AI Communication Studio</div>
-          </div>
+          <div className="font-semibold text-white tracking-tight">Clario</div>
         </div>
 
         <nav className="flex-1 p-3.5 space-y-1.5 overflow-y-auto">
@@ -92,15 +89,6 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
             );
           })}
         </nav>
-
-        <div className="p-3.5 border-t border-zinc-800/80">
-          <div className="rounded-xl bg-white/[0.03] backdrop-blur-md border border-zinc-800/80 p-3.5">
-            <div className="text-xs font-medium text-white">Prototype Mode</div>
-            <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">
-              6 Exercises • 3 Adaptive Levels • Local Progress
-            </p>
-          </div>
-        </div>
       </aside>
     </>
   );
