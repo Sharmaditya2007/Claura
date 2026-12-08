@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Preloader from './components/Preloader';
+import SolutionIntro from './components/SolutionIntro';
 import CursorSpotlight from './components/CursorSpotlight';
 import CustomCursor from './components/CustomCursor';
 import Sidebar from './components/Sidebar';
@@ -94,6 +95,7 @@ export default function App() {
   return (
     <>
       <Preloader />
+      <SolutionIntro key={activeTab} tab={activeTab} />
       <CursorSpotlight />
       <CustomCursor />
       <div className="min-h-screen bg-black text-white flex relative">
