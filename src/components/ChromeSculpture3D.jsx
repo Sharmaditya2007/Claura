@@ -155,6 +155,12 @@ export default function ChromeSculpture3D({ className = '' }) {
     ring2.rotation.y = -Math.PI * 0.24;
     root.add(ring2);
 
+    const ringGeo3 = new THREE.TorusGeometry(2.75, 0.008, 16, 128);
+    const ring3 = new THREE.Mesh(ringGeo3, brushedSilverMat);
+    ring3.rotation.x = Math.PI * 0.52;
+    ring3.rotation.y = -Math.PI * 0.12;
+    root.add(ring3);
+
     // Reflective metallic spheres & geometric satellites with distinct speeds
     const sphereGeoLarge = new THREE.SphereGeometry(0.22, 32, 32);
     const sphereGeoSmall = new THREE.SphereGeometry(0.11, 24, 24);
@@ -245,15 +251,21 @@ export default function ChromeSculpture3D({ className = '' }) {
         knotMesh.rotation.y = t * 0.25 + pointer.x * 0.6 + scrollFactor * 0.9;
         knotMesh.rotation.x = t * 0.14 + pointer.y * 0.45 + scrollFactor * 0.4;
 
-        glassMesh.position.y = 0.95 + Math.sin(t * 0.85) * 0.22;
-        glassMesh.rotation.x = t * 0.35;
-        glassMesh.rotation.y = t * 0.45;
+        glassMesh.position.x = Math.cos(t * 0.45) * 2.15;
+        glassMesh.position.y = 0.45 + Math.sin(t * 0.85) * 0.35;
+        glassMesh.position.z = Math.sin(t * 0.45) * 1.15;
+        glassMesh.rotation.x = t * 0.42;
+        glassMesh.rotation.y = t * 0.55;
 
-        ring1.rotation.z = t * 0.16 + scrollFactor * 0.3;
-        ring2.rotation.z = -t * 0.12 - scrollFactor * 0.25;
-        cageMesh.rotation.y = -t * 0.1;
-        cageMesh.rotation.x = t * 0.07;
-        particles.rotation.y = t * 0.025;
+        ring1.rotation.z = t * 0.18 + scrollFactor * 0.3;
+        ring2.rotation.z = -t * 0.14 - scrollFactor * 0.25;
+        ring3.rotation.y = t * 0.12;
+        ring3.rotation.z = t * 0.09;
+        cageMesh.rotation.y = -t * 0.12;
+        cageMesh.rotation.x = t * 0.08;
+        particles.rotation.y = t * 0.03;
+        cursorLight.intensity = 2.4 + Math.sin(t * 2.1) * 0.45;
+        root.position.y = Math.sin(t * 0.9) * 0.14;
 
         satellites.forEach((s) => {
           s.mesh.position.y = s.pos[1] + Math.sin(t * s.speed + s.phase) * 0.2;
@@ -294,6 +306,7 @@ export default function ChromeSculpture3D({ className = '' }) {
       cageMat.dispose();
       ringGeo1.dispose();
       ringGeo2.dispose();
+      ringGeo3.dispose();
       sphereGeoLarge.dispose();
       sphereGeoSmall.dispose();
       octaGeo.dispose();

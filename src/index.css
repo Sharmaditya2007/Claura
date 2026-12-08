@@ -24,8 +24,22 @@
   animation: clarioPageEnter3D 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes clarioFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 6px);
+  }
+}
+
+.clario-float-3d {
+  animation: clarioFloatSlow 4.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .clario-page-3d {
+  .clario-page-3d,
+  .clario-float-3d {
     animation: none !important;
   }
 }

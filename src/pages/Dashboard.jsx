@@ -111,7 +111,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunch
           >
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Goal</span>
-              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center clario-float-3d">
                 <Target className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunch
           >
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Streak</span>
-              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center clario-float-3d">
                 <Flame className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunch
           >
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Sessions</span>
-              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center clario-float-3d">
                 <Clock className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -176,7 +176,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunch
           >
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Lessons</span>
-              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center clario-float-3d">
                 <CheckCircle2 className="w-4 h-4 text-white" />
               </div>
             </div>
