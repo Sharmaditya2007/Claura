@@ -8,6 +8,12 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  MessageSquare,
+  Zap,
+  Timer,
+  RefreshCw,
+  PenLine,
+  Shield,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import TiltCard from '../components/TiltCard';
@@ -17,7 +23,16 @@ import WordReveal from '../components/WordReveal';
 
 const ChromeSculpture3D = lazy(() => import('../components/ChromeSculpture3D'));
 
-export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
+const QUICK_EXERCISES = [
+  { id: 'role_play', name: 'Role Play', icon: MessageSquare, tag: 'Conversation' },
+  { id: 'rapid_fire', name: 'Rapid Fire', icon: Zap, tag: 'Relevance' },
+  { id: 'story_30s', name: '30s Story', icon: Timer, tag: 'Fluency' },
+  { id: 'say_it_again', name: 'Say It Again', icon: RefreshCw, tag: 'Rephrasing' },
+  { id: 'finish_sentence', name: 'Finish Sentence', icon: PenLine, tag: 'Structure' },
+  { id: 'boundary_builder', name: 'Boundary Builder', icon: Shield, tag: 'Assertiveness' },
+];
+
+export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunchExercise }) {
   const { streak, dailyGoal, sessions, completedLessons, quizStats, level, exerciseAttempts = [] } = progress;
   const goalPercent = Math.min(
     100,
@@ -33,43 +48,30 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
     totalQuizzes > 0 ? Math.round((quizStats.correct / totalQuizzes) * 100) : 0;
 
   return (
-    <div className="space-y-12">
-      {/* Full-Bleed Spatial 3D Hero Stage */}
+    <div className="space-y-8">
+      {/* Compact 3D Hero Card so Metric & Exercise Cards sit in view */}
       <Reveal>
-        <div className="relative rounded-3xl bg-gradient-to-b from-[#0E0E0E] via-[#050505] to-black border border-white/[0.12] border-t-white/25 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_40px_120px_rgba(0,0,0,0.95)] p-7 sm:p-10 lg:p-12 min-h-[70vh] flex items-center overflow-hidden">
-          {/* 3D Perspective Grid Floor */}
+        <TiltCard
+          maxTilt={2}
+          className="rounded-3xl bg-gradient-to-b from-[#121212] via-[#070707] to-black border border-white/[0.12] border-t-white/25 p-6 sm:p-8 lg:px-10 lg:py-8"
+        >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-56 opacity-25"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)',
-              backgroundSize: '48px 48px',
-              transform: 'perspective(500px) rotateX(68deg) scale(1.4)',
-              transformOrigin: 'bottom center',
-              maskImage: 'linear-gradient(to top, rgba(0,0,0,1), transparent)',
-              WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1), transparent)',
-            }}
-          />
-
-          {/* Studio Volumetric Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-10 w-[460px] h-[460px] rounded-full bg-white/[0.05] blur-3xl"
+            className="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-white/[0.05] blur-3xl"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 w-full relative z-10">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.14] text-[#BFC3C8] text-xs font-medium tracking-wide">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.14] text-[#BFC3C8] text-xs font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                Clario — AI Communication Studio
+                Clario — AI Communication Studio ({level})
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.035em] leading-[1.04] text-white">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-[-0.03em] leading-[1.06] text-white">
                 <WordReveal text="Welcome back to your English Studio" />
               </h1>
 
-              <p className="text-[#BFC3C8]/80 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl">
+              <p className="text-[#BFC3C8]/80 text-sm sm:text-[15px] leading-relaxed max-w-xl">
                 Practice speaking with editable transcripts, get accurate grammar &amp; naturalness
                 feedback, and master rules through structured lessons.
               </p>
@@ -77,14 +79,14 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticButton
                   onClick={() => onNavigate('exercises')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_40px_rgba(255,255,255,0.28)] transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_30px_rgba(255,255,255,0.22)] transition cursor-pointer"
                 >
                   <Mic className="w-4 h-4" />
-                  Explore 6 Exercises ({level})
+                  Explore 6 Exercises
                 </MagneticButton>
                 <MagneticButton
                   onClick={() => onNavigate('speaking')}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-white" />
                   Speaking &amp; Feedback
@@ -92,23 +94,22 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               </div>
             </div>
 
-            {/* Unclipped WebGL Liquid Chrome & Glass 3D Sculpture */}
-            <div className="lg:col-span-6 h-80 sm:h-96 lg:h-[460px] relative flex items-center justify-center">
+            <div className="lg:col-span-5 h-52 sm:h-60 lg:h-[260px] relative flex items-center justify-center">
               <Suspense
                 fallback={
-                  <div className="w-44 h-44 rounded-full border border-white/15 bg-white/[0.03] animate-pulse" />
+                  <div className="w-32 h-32 rounded-full border border-white/15 bg-white/[0.03] animate-pulse" />
                 }
               >
                 <ChromeSculpture3D />
               </Suspense>
             </div>
           </div>
-        </div>
+        </TiltCard>
       </Reveal>
 
-      {/* Metrics Grid with Tactile 3D Tilt Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <Reveal delay={60}>
+      {/* Metrics Grid — 4 Tactile 3D Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <Reveal delay={50}>
           <TiltCard
             maxTilt={7}
             className="h-full rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 hover:border-white/35 p-5 flex flex-col justify-between"
@@ -119,13 +120,13 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                 <Target className="w-4 h-4 text-white" />
               </div>
             </div>
-            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
+            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-semibold text-white tracking-tight">
                 {dailyGoal.completedToday}
               </span>
               <span className="text-sm text-zinc-500">/ {dailyGoal.target} activities</span>
             </div>
-            <div className="mt-3.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+            <div className="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
               <div
                 className="h-full rounded-full bg-white transition-all duration-300"
                 style={{ width: `${goalPercent}%` }}
@@ -134,7 +135,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
           </TiltCard>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={100}>
           <TiltCard
             maxTilt={7}
             className="h-full rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 hover:border-white/35 p-5 flex flex-col justify-between"
@@ -145,7 +146,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                 <Flame className="w-4 h-4 text-white" />
               </div>
             </div>
-            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
+            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-semibold text-white tracking-tight">
                 {streak.count}
               </span>
@@ -153,13 +154,13 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                 {streak.count === 1 ? 'day' : 'days'}
               </span>
             </div>
-            <p className="mt-2.5 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-500">
               {streak.count > 0 ? 'Keep practicing daily to maintain it.' : 'Complete an activity today to start.'}
             </p>
           </TiltCard>
         </Reveal>
 
-        <Reveal delay={180}>
+        <Reveal delay={150}>
           <TiltCard
             maxTilt={7}
             className="h-full rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 hover:border-white/35 p-5 flex flex-col justify-between"
@@ -170,19 +171,19 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                 <Clock className="w-4 h-4 text-white" />
               </div>
             </div>
-            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
+            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-semibold text-white tracking-tight">
                 {sessions.length + exerciseAttempts.length}
               </span>
               <span className="text-sm text-zinc-500">completed</span>
             </div>
-            <p className="mt-2.5 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-500">
               Stored locally in your browser.
             </p>
           </TiltCard>
         </Reveal>
 
-        <Reveal delay={240}>
+        <Reveal delay={200}>
           <TiltCard
             maxTilt={7}
             className="h-full rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 hover:border-white/35 p-5 flex flex-col justify-between"
@@ -193,25 +194,70 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                 <CheckCircle2 className="w-4 h-4 text-white" />
               </div>
             </div>
-            <div className="mt-4 flex items-baseline gap-2 tabular-nums">
+            <div className="mt-3 flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-semibold text-white tracking-tight">
                 {completedLessons.length}
               </span>
               <span className="text-sm text-zinc-500">/ {LESSONS.length} lessons</span>
             </div>
-            <p className="mt-2.5 text-xs text-zinc-500">
+            <p className="mt-2 text-xs text-zinc-500">
               {totalQuizzes > 0 ? `${accuracy}% quiz accuracy (${totalQuizzes} answered)` : 'No quiz answers yet'}
             </p>
           </TiltCard>
         </Reveal>
       </div>
 
-      {/* Asymmetric Two-Column Bento: Recent Feedback (7 cols) & Recommended Lessons (5 cols) */}
+      {/* 6 Interactive Exercise 3D Cards */}
+      <Reveal delay={120}>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-semibold text-white tracking-tight">
+              Interactive 3D Exercises
+            </h2>
+            <button
+              onClick={() => onNavigate('exercises')}
+              className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition cursor-pointer"
+            >
+              Open hub <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {QUICK_EXERCISES.map((ex) => {
+              const Icon = ex.icon;
+              const count = exerciseAttempts.filter((a) => a.exerciseId === ex.id).length;
+              return (
+                <TiltCard
+                  key={ex.id}
+                  maxTilt={6}
+                  onClick={() => onLaunchExercise(ex.id)}
+                  className="w-full text-left rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 hover:border-white/35 p-5 flex items-center justify-between gap-4 cursor-pointer group"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-white/[0.07] border border-white/15 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-white">{ex.name}</div>
+                      <div className="text-[11px] text-zinc-400">
+                        {ex.tag} • {count} {count === 1 ? 'attempt' : 'attempts'}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition shrink-0" />
+                </TiltCard>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Asymmetric Two-Column Bento: Recent Feedback & Recommended Lessons */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <Reveal delay={120} className="lg:col-span-7">
-          <div className="h-full rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] backdrop-blur-xl border border-white/[0.1] border-t-white/20 p-6 sm:p-7 flex flex-col shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-semibold text-white tracking-tight">Recent Feedback</h2>
+        <Reveal delay={140} className="lg:col-span-7">
+          <div className="h-full rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] backdrop-blur-xl border border-white/[0.1] border-t-white/20 p-6 flex flex-col shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-base font-semibold text-white tracking-tight">Recent Feedback</h2>
               <button
                 onClick={() => onNavigate('progress')}
                 className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition cursor-pointer"
@@ -221,8 +267,8 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
             </div>
 
             {recentFeedback.length === 0 ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/15">
-                <Sparkles className="w-6 h-6 text-zinc-500 mb-2.5" />
+              <div className="flex-1 flex flex-col items-center justify-center text-center py-10 px-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/15">
+                <Sparkles className="w-6 h-6 text-zinc-500 mb-2" />
                 <p className="text-sm text-white font-medium">No feedback sessions yet</p>
                 <p className="text-xs text-zinc-400 mt-1 max-w-xs leading-relaxed">
                   Try Speaking Practice or Smart Feedback to analyze a sentence and see your history here.
@@ -262,9 +308,9 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
 
         <Reveal delay={180} className="lg:col-span-5">
-          <div className="h-full rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] backdrop-blur-xl border border-white/[0.1] border-t-white/20 p-6 sm:p-7 flex flex-col shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-semibold text-white tracking-tight">Recommended Lessons</h2>
+          <div className="h-full rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] backdrop-blur-xl border border-white/[0.1] border-t-white/20 p-6 flex flex-col shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-base font-semibold text-white tracking-tight">Recommended Lessons</h2>
               <button
                 onClick={() => onNavigate('lessons')}
                 className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition cursor-pointer"
