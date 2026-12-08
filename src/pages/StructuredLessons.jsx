@@ -52,33 +52,33 @@ export default function StructuredLessons({
             setActiveLessonId(null);
             setAnswers({});
           }}
-          className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-medium text-zinc-400 hover:text-white transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to All Lessons
         </button>
 
         {/* Lesson Header */}
-        <div className="rounded-2xl bg-[#0B1120] border border-slate-800/80 p-6 space-y-3">
+        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#111111] text-zinc-200 border border-zinc-800">
               {activeLesson.category}
             </span>
             {isCompleted && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white">
                 <CheckCircle2 className="w-4 h-4" />
                 Completed
               </span>
             )}
           </div>
           <h1 className="text-2xl font-bold text-white">{activeLesson.title}</h1>
-          <p className="text-sm text-slate-300 leading-relaxed">{activeLesson.intro}</p>
+          <p className="text-sm text-zinc-300 leading-relaxed">{activeLesson.intro}</p>
         </div>
 
         {/* Rule Explanation */}
-        <div className="rounded-2xl bg-gradient-to-r from-blue-600/10 to-violet-600/10 border border-blue-500/25 p-6 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
-            <Lightbulb className="w-4 h-4" />
+        <div className="rounded-2xl bg-[#111111] border border-white/25 p-6 space-y-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+            <Lightbulb className="w-4 h-4 text-white" />
             Core Grammar Rule
           </div>
           <p className="text-sm sm:text-base text-white font-medium leading-relaxed">
@@ -88,37 +88,37 @@ export default function StructuredLessons({
 
         {/* Examples & Common Mistakes */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-[#0B1120] border border-slate-800/80 p-6 space-y-3">
+          <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-3">
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-white" />
               Practical Examples
             </h2>
             <div className="space-y-2.5">
               {activeLesson.examples.map((ex, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-1"
+                  className="p-3 rounded-xl bg-[#111111] border border-zinc-800 space-y-1"
                 >
-                  <div className="text-sm font-medium text-emerald-300">{ex.correct}</div>
-                  <div className="text-xs text-slate-400">{ex.note}</div>
+                  <div className="text-sm font-medium text-white">{ex.correct}</div>
+                  <div className="text-xs text-zinc-400">{ex.note}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#0B1120] border border-slate-800/80 p-6 space-y-3">
+          <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-3">
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <AlertTriangle className="w-4 h-4 text-white" />
               Common Mistakes to Avoid
             </h2>
             <div className="space-y-2.5">
               {activeLesson.commonMistakes.map((cm, idx) => (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-1"
+                  className="p-3 rounded-xl bg-[#111111] border border-zinc-800 space-y-1"
                 >
-                  <div className="text-xs text-rose-400 line-through">{cm.wrong}</div>
-                  <div className="text-sm font-medium text-emerald-300">{cm.right}</div>
+                  <div className="text-xs text-zinc-500 line-through">{cm.wrong}</div>
+                  <div className="text-sm font-medium text-white">{cm.right}</div>
                 </div>
               ))}
             </div>
@@ -126,10 +126,10 @@ export default function StructuredLessons({
         </div>
 
         {/* Interactive Exercises */}
-        <div className="rounded-2xl bg-[#0B1120] border border-slate-800/80 p-6 space-y-5">
+        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-5">
           <div>
             <h2 className="text-base font-semibold text-white">Interactive Exercises</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-zinc-400 mt-0.5">
               Test your understanding with instant validation and explanations.
             </p>
           </div>
@@ -140,7 +140,7 @@ export default function StructuredLessons({
               return (
                 <div
                   key={qIdx}
-                  className="p-4 rounded-xl bg-[#0F172A] border border-slate-800/80 space-y-3"
+                  className="p-4 rounded-xl bg-[#111111] border border-zinc-800 space-y-3"
                 >
                   <div className="text-sm font-medium text-white">
                     {qIdx + 1}. {ex.question}
@@ -150,13 +150,13 @@ export default function StructuredLessons({
                       const isSelected = selected === optIdx;
                       const isCorrect = optIdx === ex.correctIndex;
                       let style =
-                        'bg-[#0B1120] border-slate-800 text-slate-300 hover:border-slate-700';
+                        'bg-black border-zinc-800 text-zinc-300 hover:border-zinc-600';
 
                       if (selected !== undefined) {
                         if (isCorrect) {
-                          style = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200';
+                          style = 'bg-white border-white text-black font-medium';
                         } else if (isSelected) {
-                          style = 'bg-rose-500/15 border-rose-500/40 text-rose-200';
+                          style = 'bg-black border-zinc-700 text-zinc-500 line-through';
                         }
                       }
 
@@ -168,18 +168,18 @@ export default function StructuredLessons({
                         >
                           <span>{opt}</span>
                           {selected !== undefined && isCorrect && (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-black shrink-0" />
                           )}
                           {selected !== undefined && isSelected && !isCorrect && (
-                            <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                            <XCircle className="w-4 h-4 text-zinc-500 shrink-0" />
                           )}
                         </button>
                       );
                     })}
                   </div>
                   {selected !== undefined && (
-                    <div className="text-xs text-slate-300 bg-[#0B1120] p-3 rounded-lg border border-slate-800">
-                      <strong className="text-blue-300">Explanation:</strong> {ex.explanation}
+                    <div className="text-xs text-zinc-300 bg-black p-3 rounded-lg border border-zinc-800">
+                      <strong className="text-white">Explanation:</strong> {ex.explanation}
                     </div>
                   )}
                 </div>
@@ -193,10 +193,10 @@ export default function StructuredLessons({
               disabled={isCompleted}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition cursor-pointer ${
                 isCompleted
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-default'
+                  ? 'bg-[#111111] text-zinc-300 border border-zinc-700 cursor-default'
                   : allAnswered
-                  ? 'bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-lg shadow-blue-600/20'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+                  ? 'bg-white hover:bg-zinc-200 text-black'
+                  : 'bg-black hover:bg-[#111111] text-white border border-white/25 hover:border-white/50'
               }`}
             >
               <Award className="w-4 h-4" />
@@ -211,11 +211,11 @@ export default function StructuredLessons({
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <div className="text-xs font-medium text-blue-400 uppercase tracking-wider">
+        <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 2 — Concept-First Teaching
         </div>
         <h1 className="text-2xl font-bold text-white mt-1">Structured Lessons</h1>
-        <p className="text-sm text-slate-400 mt-1">
+        <p className="text-sm text-zinc-400 mt-1">
           Learn grammar rules, sentence formation, and natural phrasing with clear examples and
           interactive validation.
         </p>
@@ -231,8 +231,8 @@ export default function StructuredLessons({
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                 active
-                  ? 'bg-blue-600/20 border-blue-500/40 text-blue-200'
-                  : 'bg-[#0B1120] border-slate-800 text-slate-400 hover:text-slate-200'
+                  ? 'bg-white border-white text-black'
+                  : 'bg-[#0A0A0A] border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
               }`}
             >
               {cat}
@@ -252,27 +252,27 @@ export default function StructuredLessons({
                 setActiveLessonId(lesson.id);
                 setAnswers({});
               }}
-              className="text-left rounded-2xl bg-[#0B1120] hover:bg-[#0F172A] border border-slate-800/80 hover:border-blue-500/35 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
+              className="text-left rounded-2xl bg-[#0A0A0A] hover:bg-[#111111] border border-zinc-800 hover:border-white/30 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-blue-400">{lesson.category}</span>
+                  <span className="text-xs font-medium text-zinc-300">{lesson.category}</span>
                   {isCompleted ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       Completed
                     </span>
                   ) : (
-                    <span className="text-[11px] text-slate-500">{lesson.duration}</span>
+                    <span className="text-[11px] text-zinc-500">{lesson.duration}</span>
                   )}
                 </div>
                 <h2 className="text-base font-semibold text-white">{lesson.title}</h2>
-                <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
                   {lesson.intro}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                <BookOpen className="w-3.5 h-3.5 text-violet-400" />
+              <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-300">
+                <BookOpen className="w-3.5 h-3.5 text-white" />
                 <span>{lesson.exercises.length} interactive exercise(s)</span>
               </div>
             </button>

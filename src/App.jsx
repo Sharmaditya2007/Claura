@@ -63,7 +63,7 @@ export default function App() {
   return (
     <>
       <Preloader />
-      <div className="min-h-screen bg-[#070B14] text-slate-100 flex">
+      <div className="min-h-screen bg-black text-white flex">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(tab) => {
