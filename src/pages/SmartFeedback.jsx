@@ -97,7 +97,9 @@ export default function SmartFeedback({
         <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 1 — Accurate, Actionable Feedback
         </div>
-        <h1 className="text-2xl font-bold text-white mt-1">Smart Feedback</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+          Smart Feedback
+        </h1>
         <p className="text-sm text-zinc-400 mt-1">
           Identifies real grammar, preposition, and phrasing mistakes—never generic praise for
           incorrect sentences.
@@ -105,7 +107,7 @@ export default function SmartFeedback({
       </div>
 
       {/* Input Card */}
-      <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-4">
+      <div className="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label className="text-xs font-medium text-zinc-300">
             Your Sentence / Transcript

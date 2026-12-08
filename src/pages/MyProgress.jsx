@@ -28,7 +28,9 @@ export default function MyProgress({ progress, onResetProgress }) {
           <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
             Real LocalStorage Analytics
           </div>
-          <h1 className="text-2xl font-bold text-white mt-1">My Progress</h1>
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+            My Progress
+          </h1>
           <p className="text-sm text-zinc-400 mt-1">
             All metrics reflect your actual practice sessions, lessons, and quiz answers.
           </p>
@@ -45,7 +47,7 @@ export default function MyProgress({ progress, onResetProgress }) {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <TiltCard className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 hover:border-zinc-600 p-5">
+        <TiltCard className="rounded-2xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-5">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Completed Lessons</span>
             <BookOpen className="w-4 h-4 text-white" />

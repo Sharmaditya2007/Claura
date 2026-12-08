@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import {
   Flame,
   Target,
@@ -10,10 +10,11 @@ import {
   Clock,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
-import Interactive3DOrb from '../components/Interactive3DOrb';
 import TiltCard from '../components/TiltCard';
 import MagneticButton from '../components/MagneticButton';
 import Reveal from '../components/Reveal';
+
+const ChromeSculpture3D = lazy(() => import('../components/ChromeSculpture3D'));
 
 export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
   const { streak, dailyGoal, sessions, completedLessons, quizStats } = progress;
@@ -31,35 +32,43 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
     totalQuizzes > 0 ? Math.round((quizStats.correct / totalQuizzes) * 100) : 0;
 
   return (
-    <div className="space-y-8">
-      {/* Interactive 3D Hero Section */}
+    <div className="space-y-10">
+      {/* Cinematic 3D Hero Section */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#161616] via-[#0B0B0B] to-[#050505] border border-zinc-800/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_24px_60px_rgba(0,0,0,0.8)] p-6 sm:p-9">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
-            <div className="lg:col-span-8 space-y-4 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] backdrop-blur-md border border-zinc-800 text-zinc-300 text-xs font-medium">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#141414]/90 via-[#080808] to-black border border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_30px_90px_rgba(0,0,0,0.95)] p-7 sm:p-10 lg:p-12 min-h-[420px] flex items-center">
+          {/* Subtle studio ambient light */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/[0.04] blur-3xl"
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 w-full relative z-10">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] text-zinc-200 text-xs font-medium tracking-wide">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
                 Lario 2.0 — Improved English Learning Experience
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-white tracking-tight leading-[1.12]">
+
+              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.06] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
                 Welcome back to your English Studio
               </h1>
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+
+              <p className="text-zinc-400 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl">
                 Practice speaking with editable transcripts, get accurate grammar &amp; naturalness
                 feedback, and master rules through structured lessons.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <MagneticButton
                   onClick={() => onNavigate('speaking')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_30px_rgba(255,255,255,0.18)] transition cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_35px_rgba(255,255,255,0.22)] transition cursor-pointer"
                 >
                   <Mic className="w-4 h-4" />
                   Start Speaking
                 </MagneticButton>
                 <MagneticButton
                   onClick={() => onNavigate('feedback')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-black/80 hover:bg-[#141414] text-white font-medium text-sm border border-zinc-700 hover:border-white/50 backdrop-blur-md transition cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-white" />
                   Smart Feedback
@@ -67,21 +76,27 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               </div>
             </div>
 
-            {/* Interactive 3D Geodesic Orb */}
-            <div className="lg:col-span-4 h-48 sm:h-56 lg:h-64 relative flex items-center justify-center">
-              <Interactive3DOrb />
+            {/* Real WebGL Metallic Chrome 3D Sculpture */}
+            <div className="lg:col-span-5 h-64 sm:h-72 lg:h-[340px] relative flex items-center justify-center">
+              <Suspense
+                fallback={
+                  <div className="w-40 h-40 rounded-full border border-white/15 bg-white/[0.03] animate-pulse" />
+                }
+              >
+                <ChromeSculpture3D />
+              </Suspense>
             </div>
           </div>
         </div>
       </Reveal>
 
-      {/* Metrics Grid with 3D Tilt Cards */}
+      {/* Metrics Grid with Glassmorphic 3D Tilt Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <Reveal delay={60}>
-          <TiltCard className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 hover:border-zinc-600 shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-5 flex flex-col justify-between">
+          <TiltCard className="h-full rounded-2xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Daily Learning Goal</span>
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-zinc-800 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center">
                 <Target className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -91,7 +106,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               </span>
               <span className="text-sm text-zinc-500">/ {dailyGoal.target} activities</span>
             </div>
-            <div className="mt-3.5 h-1.5 w-full rounded-full bg-zinc-800 overflow-hidden">
+            <div className="mt-3.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
               <div
                 className="h-full rounded-full bg-white transition-all duration-300"
                 style={{ width: `${goalPercent}%` }}
@@ -101,10 +116,10 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
 
         <Reveal delay={120}>
-          <TiltCard className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 hover:border-zinc-600 shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-5 flex flex-col justify-between">
+          <TiltCard className="h-full rounded-2xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Learning Streak</span>
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-zinc-800 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center">
                 <Flame className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -123,10 +138,10 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
 
         <Reveal delay={180}>
-          <TiltCard className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 hover:border-zinc-600 shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-5 flex flex-col justify-between">
+          <TiltCard className="h-full rounded-2xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Practice Sessions</span>
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-zinc-800 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center">
                 <Clock className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -143,10 +158,10 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
 
         <Reveal delay={240}>
-          <TiltCard className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 hover:border-zinc-600 shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-5 flex flex-col justify-between">
+          <TiltCard className="h-full rounded-2xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between text-zinc-400 text-xs font-medium">
               <span>Lessons &amp; Accuracy</span>
-              <div className="w-8 h-8 rounded-lg bg-[#141414] border border-zinc-800 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center">
                 <CheckCircle2 className="w-4 h-4 text-white" />
               </div>
             </div>
@@ -163,13 +178,13 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
       </div>
 
-      {/* Two-Column: Recent Feedback & Recommended Lessons */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Asymmetric Two-Column Bento: Recent Feedback (7 cols) & Recommended Lessons (5 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Recent Feedback */}
-        <Reveal delay={120}>
-          <div className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 p-6 flex flex-col">
+        <Reveal delay={120} className="lg:col-span-7">
+          <div className="h-full rounded-3xl bg-white/[0.025] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-base font-semibold text-white tracking-tight">Recent Feedback</h2>
+              <h2 className="text-lg font-semibold text-white tracking-tight">Recent Feedback</h2>
               <button
                 onClick={() => onNavigate('progress')}
                 className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition cursor-pointer"
@@ -179,7 +194,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
             </div>
 
             {recentFeedback.length === 0 ? (
-              <div className="flex-1 flex flex-col items-center justify-center text-center py-10 px-4 rounded-xl bg-[#111111] border border-dashed border-zinc-800">
+              <div className="flex-1 flex flex-col items-center justify-center text-center py-12 px-4 rounded-2xl bg-white/[0.02] border border-dashed border-white/15">
                 <Sparkles className="w-6 h-6 text-zinc-500 mb-2.5" />
                 <p className="text-sm text-white font-medium">No feedback sessions yet</p>
                 <p className="text-xs text-zinc-400 mt-1 max-w-xs leading-relaxed">
@@ -192,7 +207,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                   <TiltCard
                     key={item.id}
                     maxTilt={3}
-                    className="p-4 rounded-xl bg-[#111111] border border-zinc-800/90 hover:border-zinc-600 space-y-2"
+                    className="p-4 rounded-2xl bg-[#0E0E0E]/90 border border-white/[0.08] hover:border-white/25 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
@@ -220,10 +235,10 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
         </Reveal>
 
         {/* Recommended Lessons */}
-        <Reveal delay={180}>
-          <div className="h-full rounded-2xl bg-[#0A0A0A] border border-zinc-800/90 p-6 flex flex-col">
+        <Reveal delay={180} className="lg:col-span-5">
+          <div className="h-full rounded-3xl bg-white/[0.025] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 flex flex-col shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-base font-semibold text-white tracking-tight">Recommended Lessons</h2>
+              <h2 className="text-lg font-semibold text-white tracking-tight">Recommended Lessons</h2>
               <button
                 onClick={() => onNavigate('lessons')}
                 className="text-xs text-zinc-400 hover:text-white flex items-center gap-1 transition cursor-pointer"
@@ -239,7 +254,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                     key={lesson.id}
                     maxTilt={3}
                     onClick={() => onOpenLesson(lesson.id)}
-                    className="w-full text-left p-4 rounded-xl bg-[#111111] hover:bg-[#171717] border border-zinc-800/90 hover:border-zinc-600 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
+                    className="w-full text-left p-4 rounded-2xl bg-[#0E0E0E]/90 hover:bg-[#161616] border border-white/[0.08] hover:border-white/25 transition-all duration-150 flex items-center justify-between gap-4 cursor-pointer group"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -250,7 +265,7 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
                       </div>
                       <div className="text-sm font-medium text-white">{lesson.title}</div>
                     </div>
-                    <div className="w-8 h-8 rounded-lg bg-black border border-zinc-800 group-hover:border-zinc-600 flex items-center justify-center shrink-0 transition">
+                    <div className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/10 group-hover:border-white/30 flex items-center justify-center shrink-0 transition">
                       <BookOpen className="w-4 h-4 text-zinc-400 group-hover:text-white transition" />
                     </div>
                   </TiltCard>

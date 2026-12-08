@@ -216,7 +216,9 @@ export default function StructuredLessons({
         <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 2 — Concept-First Teaching
         </div>
-        <h1 className="text-2xl font-bold text-white mt-1">Structured Lessons</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+          Structured Lessons
+        </h1>
         <p className="text-sm text-zinc-400 mt-1">
           Learn grammar rules, sentence formation, and natural phrasing with clear examples and
           interactive validation.
@@ -255,7 +257,7 @@ export default function StructuredLessons({
                   setActiveLessonId(lesson.id);
                   setAnswers({});
                 }}
-                className="w-full h-full text-left rounded-2xl bg-[#0A0A0A] hover:bg-[#111111] border border-zinc-800 hover:border-zinc-600 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
+                className="w-full h-full text-left rounded-3xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.1] hover:border-white/30 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">

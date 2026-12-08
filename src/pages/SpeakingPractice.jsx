@@ -273,7 +273,9 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
         <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 3 — Speech Recognition &amp; Review
         </div>
-        <h1 className="text-2xl font-bold text-white mt-1">Speaking Practice</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+          Speaking Practice
+        </h1>
         <p className="text-sm text-zinc-400 mt-1">
           Listen to the prompt, record your answer, and always review or edit your transcript
           before submitting for feedback.
@@ -304,7 +306,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
       </div>
 
       {/* Prompt Card */}
-      <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-4">
+      <div className="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#111111] text-zinc-200 border border-zinc-800">
             Prompt: {selectedPrompt.topic}
@@ -327,7 +329,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
       </div>
 
       {/* Recording Controls */}
-      <TiltCard maxTilt={2} className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-5">
+      <TiltCard maxTilt={2} className="rounded-3xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center gap-3">
           {!isRecording ? (
             <MagneticButton
