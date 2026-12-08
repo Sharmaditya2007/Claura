@@ -11,6 +11,9 @@ import {
   Edit3,
 } from 'lucide-react';
 import { SPEAKING_PROMPTS } from '../data/lessons';
+import TiltCard from '../components/TiltCard';
+import MagneticButton from '../components/MagneticButton';
+import Reveal from '../components/Reveal';
 
 const SPEECH_LOCALES = [
   { code: 'en-US', label: 'English (US)' },
@@ -264,7 +267,8 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
     .join(' ');
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <Reveal>
+      <div className="space-y-6 max-w-4xl">
       <div>
         <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 3 — Speech Recognition &amp; Review
@@ -323,24 +327,24 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
       </div>
 
       {/* Recording Controls */}
-      <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-5">
+      <TiltCard maxTilt={2} className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-5">
         <div className="flex flex-wrap items-center gap-3">
           {!isRecording ? (
-            <button
+            <MagneticButton
               onClick={startRecording}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_24px_rgba(255,255,255,0.14)] transition cursor-pointer"
             >
               <Mic className="w-4 h-4" />
               Start Recording
-            </button>
+            </MagneticButton>
           ) : (
-            <button
+            <MagneticButton
               onClick={stopRecording}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-zinc-200 hover:bg-white text-black font-medium text-sm transition cursor-pointer"
             >
               <Square className="w-4 h-4 fill-current" />
               Stop Recording
-            </button>
+            </MagneticButton>
           )}
 
           <button
@@ -419,15 +423,16 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
             <CheckCircle2 className="w-4 h-4 text-white" />
             Lario 2.0 never evaluates an unreviewed transcript.
           </div>
-          <button
+          <MagneticButton
             onClick={handleSubmit}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_24px_rgba(255,255,255,0.14)] transition cursor-pointer"
           >
             Submit for Smart Feedback
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </MagneticButton>
         </div>
-      </div>
+      </TiltCard>
     </div>
+    </Reveal>
   );
 }

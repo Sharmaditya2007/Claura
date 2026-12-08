@@ -9,6 +9,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
+import TiltCard from '../components/TiltCard';
+import Reveal from '../components/Reveal';
 
 export default function MyProgress({ progress, onResetProgress }) {
   const { sessions, completedLessons, quizStats, mistakeCounts, streak } = progress;
@@ -19,7 +21,8 @@ export default function MyProgress({ progress, onResetProgress }) {
   const sortedMistakes = Object.entries(mistakeCounts).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <Reveal>
+      <div className="space-y-6 max-w-5xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
@@ -42,48 +45,48 @@ export default function MyProgress({ progress, onResetProgress }) {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-5">
+        <TiltCard className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 hover:border-zinc-600 p-5">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Completed Lessons</span>
             <BookOpen className="w-4 h-4 text-white" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">
+          <div className="mt-2 text-2xl font-bold text-white tabular-nums">
             {completedLessons.length}{' '}
             <span className="text-sm font-normal text-zinc-500">/ {LESSONS.length}</span>
           </div>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-5">
+        <TiltCard className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 hover:border-zinc-600 p-5">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Practice Sessions</span>
             <History className="w-4 h-4 text-white" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">{sessions.length}</div>
-        </div>
+          <div className="mt-2 text-2xl font-bold text-white tabular-nums">{sessions.length}</div>
+        </TiltCard>
 
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-5">
+        <TiltCard className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 hover:border-zinc-600 p-5">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Quiz Accuracy</span>
             <CheckCircle2 className="w-4 h-4 text-white" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">{accuracy}%</div>
+          <div className="mt-2 text-2xl font-bold text-white tabular-nums">{accuracy}%</div>
           <div className="mt-1 text-xs text-zinc-500 flex items-center gap-3">
             <span className="text-zinc-200">{quizStats.correct} correct</span>
             <span className="text-zinc-400 flex items-center gap-1">
               <XCircle className="w-3 h-3" /> {quizStats.incorrect} wrong
             </span>
           </div>
-        </div>
+        </TiltCard>
 
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-5">
+        <TiltCard className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 hover:border-zinc-600 p-5">
           <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Learning Streak</span>
             <Flame className="w-4 h-4 text-white" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-white">
+          <div className="mt-2 text-2xl font-bold text-white tabular-nums">
             {streak.count} <span className="text-sm font-normal text-zinc-500">days</span>
           </div>
-        </div>
+        </TiltCard>
       </div>
 
       {/* Frequently Identified Mistakes */}
@@ -148,5 +151,6 @@ export default function MyProgress({ progress, onResetProgress }) {
         )}
       </div>
     </div>
+    </Reveal>
   );
 }

@@ -11,6 +11,9 @@ import {
   Loader2,
   Cpu,
 } from 'lucide-react';
+import TiltCard from '../components/TiltCard';
+import MagneticButton from '../components/MagneticButton';
+import Reveal from '../components/Reveal';
 
 const SAMPLE_SENTENCE =
   'I don\'t know what you are speaking and I am not interested to answer this question.';
@@ -88,7 +91,8 @@ export default function SmartFeedback({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <Reveal>
+      <div className="space-y-6 max-w-4xl">
       <div>
         <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
           Solution 1 — Accurate, Actionable Feedback
@@ -133,10 +137,10 @@ export default function SmartFeedback({
               <RotateCcw className="w-4 h-4" />
               Reset
             </button>
-            <button
+            <MagneticButton
               onClick={handleAnalyze}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-60 text-black text-sm font-medium transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 disabled:opacity-60 text-black text-sm font-medium shadow-[0_0_24px_rgba(255,255,255,0.14)] transition cursor-pointer"
             >
               {loading ? (
                 <>
@@ -149,7 +153,7 @@ export default function SmartFeedback({
                   Analyze Response
                 </>
               )}
-            </button>
+            </MagneticButton>
           </div>
         </div>
 
@@ -191,7 +195,7 @@ export default function SmartFeedback({
           </div>
 
           {/* Better Way to Say It */}
-          <div className="rounded-2xl bg-[#111111] border border-white/25 p-6 space-y-3">
+          <TiltCard maxTilt={2.5} className="rounded-2xl bg-[#111111] border border-white/25 p-6 space-y-3 shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 Better Way to Say It
@@ -221,7 +225,7 @@ export default function SmartFeedback({
                 Direct grammatical correction: &ldquo;{result.correctedSentence}&rdquo;
               </p>
             )}
-          </div>
+          </TiltCard>
 
           {/* Identified Mistakes */}
           {result.mistakes && result.mistakes.length > 0 && (
@@ -318,5 +322,6 @@ export default function SmartFeedback({
         </div>
       )}
     </div>
+    </Reveal>
   );
 }

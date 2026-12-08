@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Preloader from './components/Preloader';
+import CursorSpotlight from './components/CursorSpotlight';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import SpeakingPractice from './pages/SpeakingPractice';
@@ -63,7 +64,8 @@ export default function App() {
   return (
     <>
       <Preloader />
-      <div className="min-h-screen bg-black text-white flex">
+      <CursorSpotlight />
+      <div className="min-h-screen bg-black text-white flex relative">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -74,7 +76,7 @@ export default function App() {
         setMobileOpen={setMobileOpen}
       />
 
-      <main className="flex-1 lg:pl-64 min-w-0">
+      <main className="flex-1 lg:pl-64 min-w-0 relative z-10">
         <div className="pt-20 lg:pt-10 pb-14 px-5 sm:px-8 lg:px-10 max-w-6xl mx-auto w-full">
         {activeTab === 'dashboard' && (
           <Dashboard

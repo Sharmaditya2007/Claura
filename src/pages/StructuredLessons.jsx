@@ -9,6 +9,8 @@ import {
   Award,
 } from 'lucide-react';
 import { LESSONS, LESSON_CATEGORIES } from '../data/lessons';
+import TiltCard from '../components/TiltCard';
+import Reveal from '../components/Reveal';
 
 export default function StructuredLessons({
   completedLessons,
@@ -243,39 +245,41 @@ export default function StructuredLessons({
 
       {/* Lesson Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filteredLessons.map((lesson) => {
+        {filteredLessons.map((lesson, idx) => {
           const isCompleted = completedLessons.includes(lesson.id);
           return (
-            <button
-              key={lesson.id}
-              onClick={() => {
-                setActiveLessonId(lesson.id);
-                setAnswers({});
-              }}
-              className="text-left rounded-2xl bg-[#0A0A0A] hover:bg-[#111111] border border-zinc-800 hover:border-white/30 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-zinc-300">{lesson.category}</span>
-                  {isCompleted ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Completed
-                    </span>
-                  ) : (
-                    <span className="text-[11px] text-zinc-500">{lesson.duration}</span>
-                  )}
+            <Reveal key={lesson.id} delay={idx * 60}>
+              <TiltCard
+                maxTilt={3.5}
+                onClick={() => {
+                  setActiveLessonId(lesson.id);
+                  setAnswers({});
+                }}
+                className="w-full h-full text-left rounded-2xl bg-[#0A0A0A] hover:bg-[#111111] border border-zinc-800 hover:border-zinc-600 p-6 transition flex flex-col justify-between space-y-4 cursor-pointer"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-zinc-300">{lesson.category}</span>
+                    {isCompleted ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        Completed
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-zinc-500">{lesson.duration}</span>
+                    )}
+                  </div>
+                  <h2 className="text-base font-semibold text-white">{lesson.title}</h2>
+                  <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                    {lesson.intro}
+                  </p>
                 </div>
-                <h2 className="text-base font-semibold text-white">{lesson.title}</h2>
-                <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
-                  {lesson.intro}
-                </p>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-300">
-                <BookOpen className="w-3.5 h-3.5 text-white" />
-                <span>{lesson.exercises.length} interactive exercise(s)</span>
-              </div>
-            </button>
+                <div className="flex items-center gap-1.5 text-xs font-medium text-zinc-300">
+                  <BookOpen className="w-3.5 h-3.5 text-white" />
+                  <span>{lesson.exercises.length} interactive exercise(s)</span>
+                </div>
+              </TiltCard>
+            </Reveal>
           );
         })}
       </div>
