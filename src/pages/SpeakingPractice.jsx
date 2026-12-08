@@ -306,7 +306,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
       </div>
 
       {/* Prompt Card */}
-      <div className="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+      <TiltCard maxTilt={2} className="rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 p-6 sm:p-7 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#111111] text-zinc-200 border border-zinc-800">
             Prompt: {selectedPrompt.topic}
@@ -326,7 +326,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
         <p className="text-xs text-zinc-400 bg-[#111111] px-3.5 py-2.5 rounded-xl border border-zinc-800">
           <strong className="text-white">Tip:</strong> {selectedPrompt.hint}
         </p>
-      </div>
+      </TiltCard>
 
       {/* Recording Controls */}
       <TiltCard maxTilt={2} className="rounded-3xl bg-white/[0.03] border border-white/[0.1] hover:border-white/25 p-6 sm:p-7 space-y-5">

@@ -107,7 +107,7 @@ export default function SmartFeedback({
       </div>
 
       {/* Input Card */}
-      <div className="rounded-3xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] p-6 sm:p-7 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+      <TiltCard maxTilt={2} className="rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] border border-white/[0.1] border-t-white/25 p-6 sm:p-7 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <label className="text-xs font-medium text-zinc-300">
             Your Sentence / Transcript
@@ -164,7 +164,7 @@ export default function SmartFeedback({
             {error}
           </div>
         )}
-      </div>
+      </TiltCard>
 
       {/* Results */}
       {result && (

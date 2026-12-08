@@ -61,7 +61,7 @@ export default function StructuredLessons({
         </button>
 
         {/* Lesson Header */}
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-3">
+        <div className="rounded-3xl bg-gradient-to-b from-white/[0.05] to-white/[0.015] backdrop-blur-xl border border-white/[0.1] border-t-white/25 p-6 space-y-3 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[#111111] text-zinc-200 border border-zinc-800">
               {activeLesson.category}
@@ -142,7 +142,7 @@ export default function StructuredLessons({
         </div>
 
         {/* Interactive Exercises */}
-        <div className="rounded-2xl bg-[#0A0A0A] border border-zinc-800 p-6 space-y-5">
+        <div className="rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.01] backdrop-blur-xl border border-white/[0.1] border-t-white/20 p-6 space-y-5 shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
           <div>
             <h2 className="text-base font-semibold text-white">Interactive Exercises</h2>
             <p className="text-xs text-zinc-400 mt-0.5">

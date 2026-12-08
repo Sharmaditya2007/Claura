@@ -51,7 +51,7 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-full w-60 bg-[#050505]/90 backdrop-blur-2xl border-r border-zinc-800/80 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed top-0 left-0 z-40 h-full w-60 bg-gradient-to-b from-[#0A0A0A]/90 via-[#050505]/95 to-black/95 backdrop-blur-2xl border-r border-white/[0.08] shadow-[12px_0_40px_rgba(0,0,0,0.75)] flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -73,18 +73,21 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
                   onSelectTab(item.id);
                   setMobileOpen(false);
                 }}
-                className={`group w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`group w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-white text-black shadow-[0_2px_18px_rgba(255,255,255,0.18)]'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-zinc-800/80'
+                    ? 'bg-white text-black shadow-[0_4px_22px_rgba(255,255,255,0.22)]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/[0.08]'
                 }`}
               >
-                <Icon
-                  className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
-                    isActive ? 'text-black' : 'text-zinc-400 group-hover:text-white'
-                  }`}
-                />
-                <span>{item.label}</span>
+                <span className="flex items-center gap-3">
+                  <Icon
+                    className={`w-4 h-4 transition-transform duration-200 group-hover:scale-110 ${
+                      isActive ? 'text-black' : 'text-zinc-400 group-hover:text-white'
+                    }`}
+                  />
+                  <span>{item.label}</span>
+                </span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-black/70" />}
               </button>
             );
           })}
