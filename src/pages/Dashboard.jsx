@@ -73,18 +73,18 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunch
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <MagneticButton
-                  onClick={() => onNavigate('exercises')}
+                  onClick={() => onNavigate('feedback')}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_30px_rgba(255,255,255,0.22)] transition cursor-pointer"
                 >
-                  <Mic className="w-4 h-4" />
-                  Exercises
+                  <Sparkles className="w-4 h-4" />
+                  Feedback
                 </MagneticButton>
                 <MagneticButton
-                  onClick={() => onNavigate('speaking')}
+                  onClick={() => onNavigate('exercises')}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
                 >
-                  <Sparkles className="w-4 h-4 text-white" />
-                  Speaking
+                  <Mic className="w-4 h-4 text-white" />
+                  Exercises
                 </MagneticButton>
               </div>
             </div>

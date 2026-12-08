@@ -13,10 +13,10 @@ import {
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'exercises', label: 'Exercises', icon: Dumbbell },
-  { id: 'speaking', label: 'Speaking', icon: Mic },
   { id: 'feedback', label: 'Feedback', icon: Sparkles },
   { id: 'lessons', label: 'Lessons', icon: BookOpen },
+  { id: 'speaking', label: 'Speaking', icon: Mic },
+  { id: 'exercises', label: 'Exercises', icon: Dumbbell },
   { id: 'progress', label: 'Progress', icon: BarChart3 },
   { id: 'saved', label: 'Saved', icon: Bookmark },
 ];
