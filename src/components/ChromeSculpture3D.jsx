@@ -132,7 +132,17 @@ export default function ChromeSculpture3D({ className = '' }) {
     glassMesh.position.set(-1.95, 0.95, 0.9);
     root.add(glassMesh);
 
-    // Dual chrome orbital rings
+    // Dual chrome orbital rings + counter-rotating wireframe geodesic cage
+    const cageGeo = new THREE.IcosahedronGeometry(1.88, 1);
+    const cageMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.1,
+    });
+    const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+    root.add(cageMesh);
+
     const ringGeo1 = new THREE.TorusGeometry(2.15, 0.016, 16, 128);
     const ring1 = new THREE.Mesh(ringGeo1, brushedSilverMat);
     ring1.rotation.x = Math.PI * 0.36;
@@ -241,6 +251,8 @@ export default function ChromeSculpture3D({ className = '' }) {
 
         ring1.rotation.z = t * 0.16 + scrollFactor * 0.3;
         ring2.rotation.z = -t * 0.12 - scrollFactor * 0.25;
+        cageMesh.rotation.y = -t * 0.1;
+        cageMesh.rotation.x = t * 0.07;
         particles.rotation.y = t * 0.025;
 
         satellites.forEach((s) => {
@@ -278,6 +290,8 @@ export default function ChromeSculpture3D({ className = '' }) {
 
       knotGeo.dispose();
       glassGeo.dispose();
+      cageGeo.dispose();
+      cageMat.dispose();
       ringGeo1.dispose();
       ringGeo2.dispose();
       sphereGeoLarge.dispose();

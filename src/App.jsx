@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Preloader from './components/Preloader';
 import SolutionIntro from './components/SolutionIntro';
+import SpatialBackdrop3D from './components/SpatialBackdrop3D';
 import CursorSpotlight from './components/CursorSpotlight';
 import CustomCursor from './components/CustomCursor';
 import Sidebar from './components/Sidebar';
@@ -96,6 +97,7 @@ export default function App() {
     <>
       <Preloader />
       <SolutionIntro key={activeTab} tab={activeTab} />
+      <SpatialBackdrop3D />
       <CursorSpotlight />
       <CustomCursor />
       <div className="min-h-screen bg-black text-white flex relative">
