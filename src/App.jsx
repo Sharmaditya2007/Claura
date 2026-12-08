@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Preloader from './components/Preloader';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import SpeakingPractice from './pages/SpeakingPractice';
@@ -60,7 +61,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070B14] text-slate-100 flex">
+    <>
+      <Preloader />
+      <div className="min-h-screen bg-[#070B14] text-slate-100 flex">
       <Sidebar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -106,5 +109,6 @@ export default function App() {
         )}
       </main>
     </div>
+    </>
   );
 }
