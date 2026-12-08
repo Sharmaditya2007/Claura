@@ -75,6 +75,20 @@ export default function StructuredLessons({
           </div>
           <h1 className="text-2xl font-bold text-white">{activeLesson.title}</h1>
           <p className="text-sm text-zinc-300 leading-relaxed">{activeLesson.intro}</p>
+          {activeLesson.objective && (
+            <div className="pt-2 border-t border-zinc-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <span className="text-zinc-500">Learning Objective: </span>
+                <span className="text-zinc-200">{activeLesson.objective}</span>
+              </div>
+              {activeLesson.skills && (
+                <div>
+                  <span className="text-zinc-500">Skills Covered: </span>
+                  <span className="text-zinc-200">{activeLesson.skills.join(', ')}</span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Rule Explanation */}

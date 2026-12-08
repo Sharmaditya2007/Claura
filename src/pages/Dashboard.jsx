@@ -17,8 +17,8 @@ import WordReveal from '../components/WordReveal';
 
 const ChromeSculpture3D = lazy(() => import('../components/ChromeSculpture3D'));
 
-export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
-  const { streak, dailyGoal, sessions, completedLessons, quizStats } = progress;
+export default function Dashboard({ progress, onNavigate, onOpenLesson, onLaunchExercise }) {
+  const { streak, dailyGoal, sessions, completedLessons, quizStats, level, exerciseAttempts = [] } = progress;
   const goalPercent = Math.min(
     100,
     Math.round((dailyGoal.completedToday / dailyGoal.target) * 100)
@@ -61,18 +61,18 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <MagneticButton
-                  onClick={() => onNavigate('speaking')}
+                  onClick={() => onNavigate('exercises')}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_40px_rgba(255,255,255,0.25)] transition cursor-pointer"
                 >
                   <Mic className="w-4 h-4" />
-                  Start Speaking
+                  Explore 6 Exercises ({level})
                 </MagneticButton>
                 <MagneticButton
-                  onClick={() => onNavigate('feedback')}
+                  onClick={() => onNavigate('speaking')}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-white" />
-                  Smart Feedback
+                  Speaking &amp; Feedback
                 </MagneticButton>
               </div>
             </div>
@@ -148,9 +148,9 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
             </div>
             <div className="mt-4 flex items-baseline gap-2 tabular-nums">
               <span className="text-3xl font-semibold text-white tracking-tight">
-                {sessions.length}
+                {sessions.length + exerciseAttempts.length}
               </span>
-              <span className="text-sm text-zinc-500">analyzed</span>
+              <span className="text-sm text-zinc-500">completed</span>
             </div>
             <p className="mt-2.5 text-xs text-zinc-500">
               Stored locally in your browser.
