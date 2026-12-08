@@ -227,15 +227,15 @@ export default function StructuredLessons({
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-          Solution 2 — Concept-First Teaching
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider">
+          Solution 2
         </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-2">
           Structured Lessons
         </h1>
-        <p className="text-sm text-zinc-400 mt-1">
-          Learn grammar rules, sentence formation, and natural phrasing with clear examples and
-          interactive validation.
+        <p className="text-sm text-zinc-300 mt-1.5 bg-[#111111] border border-zinc-800 rounded-xl px-4 py-2.5">
+          This is the solution to the second problem: teaching core grammar rules, practical
+          examples, and guided exercises instead of only asking to rephrase.
         </p>
       </div>
 

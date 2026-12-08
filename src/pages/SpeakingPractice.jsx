@@ -270,15 +270,15 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
     <Reveal>
       <div className="space-y-6 max-w-4xl">
       <div>
-        <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-          Solution 3 — Speech Recognition &amp; Review
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider">
+          Solution 3
         </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-2">
           Speaking Practice
         </h1>
-        <p className="text-sm text-zinc-400 mt-1">
-          Listen to the prompt, record your answer, and always review or edit your transcript
-          before submitting for feedback.
+        <p className="text-sm text-zinc-300 mt-1.5 bg-[#111111] border border-zinc-800 rounded-xl px-4 py-2.5">
+          This is the solution to the third problem: letting you listen, record, replay audio, and
+          review or edit your transcript before evaluation.
         </p>
       </div>
 

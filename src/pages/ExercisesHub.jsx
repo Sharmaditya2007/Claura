@@ -82,12 +82,16 @@ export default function ExercisesHub({
         {/* Header + Level Selector */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
-              Six Adaptive Communication Exercises
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-black text-[11px] font-semibold uppercase tracking-wider">
+              Solution 4 — Adaptive Exercises
             </div>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-1">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent mt-2">
               {activeMeta ? activeMeta.name : 'Communication Exercises'}
             </h1>
+            <p className="text-sm text-zinc-300 mt-1.5 bg-[#111111] border border-zinc-800 rounded-xl px-4 py-2.5">
+              This is the solution to context-aware Role Play, Rapid Fire relevance, 30s Story
+              fluency, Say It Again rephrasing, Finish Sentence structure, and Boundary Builder.
+            </p>
           </div>
 
           <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#0A0A0A] border border-zinc-800">
