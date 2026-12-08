@@ -12,8 +12,15 @@ import {
 } from 'lucide-react';
 import { SPEAKING_PROMPTS } from '../data/lessons';
 
+const SPEECH_LOCALES = [
+  { code: 'en-US', label: 'English (US)' },
+  { code: 'en-IN', label: 'English (India)' },
+  { code: 'en-GB', label: 'English (UK)' },
+];
+
 export default function SpeakingPractice({ onSubmitTranscript }) {
   const [selectedPrompt, setSelectedPrompt] = useState(SPEAKING_PROMPTS[0]);
+  const [speechLang, setSpeechLang] = useState('en-US');
   const [isRecording, setIsRecording] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [interimText, setInterimText] = useState('');
@@ -23,15 +30,42 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
 
   const recognitionRef = useRef(null);
   const mediaRecorderRef = useRef(null);
+  const streamRef = useRef(null);
   const audioChunksRef = useRef([]);
+  const userStoppedRef = useRef(false);
+  const interimRef = useRef('');
 
   const SpeechRecognition =
     typeof window !== 'undefined'
       ? window.SpeechRecognition || window.webkitSpeechRecognition
       : null;
 
+  const flushInterimToTranscript = () => {
+    const pending = interimRef.current.trim();
+    if (pending) {
+      setTranscript((prev) => [prev.trim(), pending].filter(Boolean).join(' '));
+      interimRef.current = '';
+      setInterimText('');
+    }
+  };
+
+  const stopMediaRecorder = () => {
+    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
+      try {
+        mediaRecorderRef.current.stop();
+      } catch {
+        // ignore
+      }
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+  };
+
   useEffect(() => {
     return () => {
+      userStoppedRef.current = true;
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
@@ -39,6 +73,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
           // ignore
         }
       }
+      stopMediaRecorder();
       if (audioUrl) {
         URL.revokeObjectURL(audioUrl);
       }
@@ -55,7 +90,7 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(selectedPrompt.prompt);
-    utterance.lang = 'en-US';
+    utterance.lang = speechLang;
     utterance.rate = 0.95;
     utterance.onstart = () => setIsSpeakingPrompt(true);
     utterance.onend = () => setIsSpeakingPrompt(false);
@@ -65,7 +100,9 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
 
   const startRecording = async () => {
     setErrorMsg('');
+    interimRef.current = '';
     setInterimText('');
+    userStoppedRef.current = false;
 
     if (!SpeechRecognition) {
       setErrorMsg(
@@ -74,77 +111,118 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
       return;
     }
 
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      audioChunksRef.current = [];
-      const mediaRecorder = new MediaRecorder(stream);
-      mediaRecorderRef.current = mediaRecorder;
+    // Start Web Speech Recognition first so mic capture is prioritized
+    const recognition = new SpeechRecognition();
+    recognition.lang = speechLang;
+    recognition.interimResults = true;
+    recognition.continuous = true;
+    recognition.maxAlternatives = 1;
 
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data.size > 0) {
-          audioChunksRef.current.push(e.data);
-        }
-      };
-
-      mediaRecorder.onstop = () => {
-        const blob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-        if (audioUrl) URL.revokeObjectURL(audioUrl);
-        setAudioUrl(URL.createObjectURL(blob));
-        stream.getTracks().forEach((track) => track.stop());
-      };
-
-      mediaRecorder.start();
-
-      const recognition = new SpeechRecognition();
-      recognition.lang = 'en-US';
-      recognition.interimResults = true;
-      recognition.continuous = true;
-
-      recognition.onresult = (event) => {
-        let finalChunk = '';
-        let interimChunk = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const text = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalChunk += `${text} `;
-          } else {
-            interimChunk += text;
-          }
-        }
-        if (finalChunk) {
-          setTranscript((prev) => `${prev}${finalChunk}`.trimStart());
-        }
-        setInterimText(interimChunk);
-      };
-
-      recognition.onerror = (event) => {
-        if (event.error === 'no-speech') {
-          setErrorMsg('No speech was detected. Please speak clearly or type your response manually.');
-        } else if (event.error === 'not-allowed') {
-          setErrorMsg('Microphone permission was denied. Please allow mic access or type manually.');
+    recognition.onresult = (event) => {
+      let finalChunk = '';
+      let interimChunk = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const text = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalChunk += `${text} `;
         } else {
-          setErrorMsg(`Speech recognition error (${event.error}). You can retry or edit manually.`);
+          interimChunk += text;
         }
-        stopRecording();
-      };
+      }
+      if (finalChunk.trim()) {
+        setTranscript((prev) =>
+          [prev.trim(), finalChunk.trim()].filter(Boolean).join(' ')
+        );
+      }
+      interimRef.current = interimChunk;
+      setInterimText(interimChunk);
+    };
 
-      recognition.onend = () => {
-        setIsRecording(false);
-        setInterimText('');
-      };
+    recognition.onerror = (event) => {
+      if (event.error === 'no-speech') {
+        // Keep listening if user hasn't stopped; just show a gentle hint
+        setErrorMsg('No speech detected yet — please speak closer to your microphone.');
+        return;
+      }
+      userStoppedRef.current = true;
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        setErrorMsg('Microphone permission was denied. Please allow mic access or type manually.');
+      } else if (event.error === 'audio-capture') {
+        setErrorMsg('No microphone was found. Please check your audio input device or type manually.');
+      } else {
+        setErrorMsg(`Speech recognition error (${event.error}). You can retry or edit manually.`);
+      }
+      stopRecording();
+    };
 
+    recognition.onend = () => {
+      flushInterimToTranscript();
+      if (!userStoppedRef.current) {
+        // Automatically resume if browser ended recognition on a brief pause
+        try {
+          recognition.start();
+          return;
+        } catch {
+          // fall through to clean stop
+        }
+      }
+      stopMediaRecorder();
+      setIsRecording(false);
+    };
+
+    try {
       recognitionRef.current = recognition;
       recognition.start();
       setIsRecording(true);
     } catch {
       setErrorMsg(
-        'Could not access microphone. Please check permissions or enter your response manually below.'
+        'Could not start speech recognition. Please refresh or enter your response manually below.'
       );
       setIsRecording(false);
+      return;
+    }
+
+    // Optionally capture audio for replay without blocking SpeechRecognition
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        streamRef.current = stream;
+        audioChunksRef.current = [];
+        const mimeType =
+          typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported('audio/webm')
+            ? 'audio/webm'
+            : undefined;
+        const mediaRecorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+        mediaRecorderRef.current = mediaRecorder;
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) {
+            audioChunksRef.current.push(e.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          if (audioChunksRef.current.length > 0) {
+            const blob = new Blob(audioChunksRef.current, {
+              type: mimeType || 'audio/webm',
+            });
+            if (audioUrl) URL.revokeObjectURL(audioUrl);
+            setAudioUrl(URL.createObjectURL(blob));
+          }
+        };
+
+        mediaRecorder.start();
+      }
+    } catch {
+      // Replay audio unavailable, but SpeechRecognition continues working
     }
   };
 
   const stopRecording = () => {
+    userStoppedRef.current = true;
+    flushInterimToTranscript();
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
@@ -152,20 +230,14 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
         // ignore
       }
     }
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-      try {
-        mediaRecorderRef.current.stop();
-      } catch {
-        // ignore
-      }
-    }
+    stopMediaRecorder();
     setIsRecording(false);
-    setInterimText('');
   };
 
   const handleRetry = () => {
     stopRecording();
     setTranscript('');
+    interimRef.current = '';
     setInterimText('');
     setErrorMsg('');
     if (audioUrl) {
@@ -175,13 +247,21 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
   };
 
   const handleSubmit = () => {
-    const cleaned = transcript.trim();
+    flushInterimToTranscript();
+    const cleaned = [transcript.trim(), interimRef.current.trim()]
+      .filter(Boolean)
+      .join(' ')
+      .trim();
     if (!cleaned) {
       setErrorMsg('Transcript is empty. Please record or type a response before submitting.');
       return;
     }
     onSubmitTranscript(cleaned);
   };
+
+  const displayValue = [transcript.trim(), interimText.trim()]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="space-y-6 max-w-4xl">
@@ -271,6 +351,20 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
             Retry
           </button>
 
+          <select
+            value={speechLang}
+            onChange={(e) => setSpeechLang(e.target.value)}
+            disabled={isRecording}
+            aria-label="Speech recognition accent"
+            className="px-3 py-2.5 rounded-xl bg-[#111111] border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-white/50 disabled:opacity-50 cursor-pointer"
+          >
+            {SPEECH_LOCALES.map((loc) => (
+              <option key={loc.code} value={loc.code}>
+                {loc.label}
+              </option>
+            ))}
+          </select>
+
           {isRecording && (
             <span className="inline-flex items-center gap-2 text-xs font-medium text-white ml-auto">
               <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
@@ -304,13 +398,17 @@ export default function SpeakingPractice({ onSubmitTranscript }) {
               <Edit3 className="w-3.5 h-3.5 text-white" />
               Review &amp; Edit Transcript (or type manually)
             </label>
-            <span className="text-[11px] text-zinc-500">{transcript.length} chars</span>
+            <span className="text-[11px] text-zinc-500">{displayValue.length} chars</span>
           </div>
 
           <textarea
             rows={4}
-            value={transcript + (interimText ? ` ${interimText}` : '')}
-            onChange={(e) => setTranscript(e.target.value)}
+            value={displayValue}
+            onChange={(e) => {
+              interimRef.current = '';
+              setInterimText('');
+              setTranscript(e.target.value);
+            }}
             placeholder="Your spoken response will appear here. You can also type or edit any misrecognized words before submitting..."
             className="w-full rounded-xl bg-[#111111] border border-zinc-800 focus:border-white/50 focus:outline-none p-4 text-sm text-white placeholder-zinc-500 resize-y"
           />
