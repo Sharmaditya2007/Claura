@@ -21,16 +21,16 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
   return (
     <>
       {/* Mobile Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 h-16 bg-black/90 backdrop-blur-md border-b border-zinc-800 px-4 flex items-center justify-between">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-40 h-16 bg-black/90 backdrop-blur-xl border-b border-zinc-800/80 px-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-black text-sm tracking-tight">
+          <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-black text-xs tracking-tight">
             L2
           </div>
           <span className="font-semibold text-white tracking-tight">Lario 2.0</span>
         </div>
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#111111] transition"
+          className="p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#111111] transition cursor-pointer"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -47,21 +47,21 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-full w-64 bg-[#0A0A0A] border-r border-zinc-800 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
+        className={`fixed top-0 left-0 z-40 h-full w-64 bg-[#050505] border-r border-zinc-800/80 flex flex-col transition-transform duration-200 ease-out lg:translate-x-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="h-16 px-6 flex items-center gap-3 border-b border-zinc-800">
-          <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center font-bold text-black tracking-tight">
+        <div className="h-16 px-5 flex items-center gap-3 border-b border-zinc-800/80">
+          <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center font-bold text-black text-sm tracking-tight shadow-[0_0_20px_rgba(255,255,255,0.12)]">
             L2
           </div>
           <div>
             <div className="font-semibold text-white tracking-tight leading-none">Lario 2.0</div>
-            <div className="text-[11px] text-zinc-400 mt-1">AI English Coach</div>
+            <div className="text-[11px] text-zinc-500 mt-1">AI English Coach</div>
           </div>
         </div>
 
-        <nav className="flex-1 p-4 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 p-3.5 space-y-1 overflow-y-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -72,9 +72,9 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
                   onSelectTab(item.id);
                   setMobileOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer ${
                   isActive
-                    ? 'bg-white text-black shadow-sm'
+                    ? 'bg-white text-black shadow-[0_1px_12px_rgba(255,255,255,0.14)]'
                     : 'text-zinc-400 hover:text-white hover:bg-[#111111] border border-transparent'
                 }`}
               >
@@ -85,10 +85,10 @@ export default function Sidebar({ activeTab, onSelectTab, mobileOpen, setMobileO
           })}
         </nav>
 
-        <div className="p-4 border-t border-zinc-800">
-          <div className="rounded-xl bg-[#111111] border border-zinc-800 p-3.5">
+        <div className="p-3.5 border-t border-zinc-800/80">
+          <div className="rounded-xl bg-[#0C0C0C] border border-zinc-800/80 p-3.5">
             <div className="text-xs font-medium text-white">Connected Learning</div>
-            <p className="text-[11px] text-zinc-400 mt-1 leading-relaxed">
+            <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">
               Speak → Review Transcript → Smart Feedback → Structured Lesson
             </p>
           </div>

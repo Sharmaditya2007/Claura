@@ -74,7 +74,8 @@ export default function App() {
         setMobileOpen={setMobileOpen}
       />
 
-      <main className="flex-1 lg:pl-64 pt-20 lg:pt-8 pb-12 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+      <main className="flex-1 lg:pl-64 min-w-0">
+        <div className="pt-20 lg:pt-10 pb-14 px-5 sm:px-8 lg:px-10 max-w-6xl mx-auto w-full">
         {activeTab === 'dashboard' && (
           <Dashboard
             progress={progress}
@@ -107,6 +108,7 @@ export default function App() {
             onResetProgress={handleResetProgress}
           />
         )}
+        </div>
       </main>
     </div>
     </>
