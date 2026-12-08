@@ -13,6 +13,7 @@ import { LESSONS } from '../data/lessons';
 import TiltCard from '../components/TiltCard';
 import MagneticButton from '../components/MagneticButton';
 import Reveal from '../components/Reveal';
+import WordReveal from '../components/WordReveal';
 
 const ChromeSculpture3D = lazy(() => import('../components/ChromeSculpture3D'));
 
@@ -35,25 +36,25 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
     <div className="space-y-10">
       {/* Cinematic 3D Hero Section */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#141414]/90 via-[#080808] to-black border border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_30px_90px_rgba(0,0,0,0.95)] p-7 sm:p-10 lg:p-12 min-h-[420px] flex items-center">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#141414]/90 via-[#060606] to-black border border-white/[0.12] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_35px_100px_rgba(0,0,0,0.95)] p-7 sm:p-10 lg:p-14 min-h-[72vh] flex items-center">
           {/* Subtle studio ambient light */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/[0.04] blur-3xl"
+            className="pointer-events-none absolute -top-28 -right-24 w-[440px] h-[440px] rounded-full bg-white/[0.045] blur-3xl"
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 w-full relative z-10">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.12] text-zinc-200 text-xs font-medium tracking-wide">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-xl border border-white/[0.14] text-[#BFC3C8] text-xs font-medium tracking-wide">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
                 Lario 2.0 — Improved English Learning Experience
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.03em] leading-[1.06] bg-gradient-to-b from-white via-white to-zinc-400 bg-clip-text text-transparent">
-                Welcome back to your English Studio
+              <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-semibold tracking-[-0.035em] leading-[1.04] text-white">
+                <WordReveal text="Welcome back to your English Studio" />
               </h1>
 
-              <p className="text-zinc-400 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl">
+              <p className="text-[#BFC3C8]/80 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl">
                 Practice speaking with editable transcripts, get accurate grammar &amp; naturalness
                 feedback, and master rules through structured lessons.
               </p>
@@ -61,14 +62,14 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <MagneticButton
                   onClick={() => onNavigate('speaking')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_35px_rgba(255,255,255,0.22)] transition cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-medium text-sm shadow-[0_0_40px_rgba(255,255,255,0.25)] transition cursor-pointer"
                 >
                   <Mic className="w-4 h-4" />
                   Start Speaking
                 </MagneticButton>
                 <MagneticButton
                   onClick={() => onNavigate('feedback')}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-white font-medium text-sm border border-white/20 hover:border-white/45 backdrop-blur-xl transition cursor-pointer"
                 >
                   <Sparkles className="w-4 h-4 text-white" />
                   Smart Feedback
@@ -76,11 +77,11 @@ export default function Dashboard({ progress, onNavigate, onOpenLesson }) {
               </div>
             </div>
 
-            {/* Real WebGL Metallic Chrome 3D Sculpture */}
-            <div className="lg:col-span-5 h-64 sm:h-72 lg:h-[340px] relative flex items-center justify-center">
+            {/* Real WebGL Liquid Chrome & Glass 3D Sculpture */}
+            <div className="lg:col-span-6 h-72 sm:h-80 lg:h-[430px] relative flex items-center justify-center">
               <Suspense
                 fallback={
-                  <div className="w-40 h-40 rounded-full border border-white/15 bg-white/[0.03] animate-pulse" />
+                  <div className="w-44 h-44 rounded-full border border-white/15 bg-white/[0.03] animate-pulse" />
                 }
               >
                 <ChromeSculpture3D />

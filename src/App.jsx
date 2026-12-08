@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Preloader from './components/Preloader';
 import CursorSpotlight from './components/CursorSpotlight';
+import CustomCursor from './components/CustomCursor';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import SpeakingPractice from './pages/SpeakingPractice';
@@ -65,6 +66,7 @@ export default function App() {
     <>
       <Preloader />
       <CursorSpotlight />
+      <CustomCursor />
       <div className="min-h-screen bg-black text-white flex relative">
       <Sidebar
         activeTab={activeTab}
