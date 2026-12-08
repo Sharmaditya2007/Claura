@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './Preloader.css';
 
 export default function Preloader() {
+  const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
   const [isMounted, setIsMounted] = useState(true);
 
@@ -9,33 +10,45 @@ export default function Preloader() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    let exitTimer;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const duration = prefersReducedMotion ? 400 : 3500; // ~3.5s cinematic intro
+    const start = performance.now();
+    let rafId;
     let unmountTimer;
 
     const triggerExit = () => {
+      setProgress(100);
       setIsExiting(true);
       document.body.style.overflow = previousOverflow;
       unmountTimer = setTimeout(() => {
         setIsMounted(false);
-      }, 580);
+      }, 680);
     };
 
-    const scheduleExitAfterLoad = () => {
-      exitTimer = setTimeout(triggerExit, 900);
+    const tick = (now) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      // Smooth ease-out cubic curve
+      const eased = 1 - Math.pow(1 - t, 3);
+      setProgress(Math.round(eased * 100));
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        triggerExit();
+      }
     };
 
-    if (document.readyState === 'complete') {
-      scheduleExitAfterLoad();
-    } else {
-      window.addEventListener('load', scheduleExitAfterLoad, { once: true });
-    }
+    rafId = requestAnimationFrame(tick);
 
-    // Safety fallback so preloader never gets stuck indefinitely
-    const safetyTimer = setTimeout(triggerExit, 2200);
+    // Hard safety cap at 4.8s so it can never get stuck
+    const safetyTimer = setTimeout(triggerExit, 4800);
 
     return () => {
-      window.removeEventListener('load', scheduleExitAfterLoad);
-      clearTimeout(exitTimer);
+      cancelAnimationFrame(rafId);
       clearTimeout(unmountTimer);
       clearTimeout(safetyTimer);
       document.body.style.overflow = previousOverflow;
@@ -45,6 +58,13 @@ export default function Preloader() {
   if (!isMounted) {
     return null;
   }
+
+  const statusText =
+    progress < 35
+      ? 'Initializing studio environment...'
+      : progress < 75
+      ? 'Calibrating 3D reflections...'
+      : 'Crafting your experience...';
 
   return (
     <div
@@ -60,22 +80,32 @@ export default function Preloader() {
         <span className="claura-preloader__particle" />
         <span className="claura-preloader__particle" />
         <span className="claura-preloader__particle" />
+        <span className="claura-preloader__particle" />
+        <span className="claura-preloader__particle" />
       </div>
 
       <div className="claura-preloader__content">
         <div className="claura-preloader__ring-wrap">
           <div className="claura-preloader__ring-glow" aria-hidden="true" />
+          <div className="claura-preloader__ring-outer" aria-hidden="true" />
           <div className="claura-preloader__ring" aria-hidden="true" />
           <div className="claura-preloader__ring-inner">
             <span className="claura-preloader__brand">CLAURA</span>
+            <span className="claura-preloader__sub">Studio</span>
           </div>
         </div>
 
         <div className="claura-preloader__status">
           <div className="claura-preloader__bar-track" aria-hidden="true">
-            <div className="claura-preloader__bar-fill" />
+            <div
+              className="claura-preloader__bar-fill"
+              style={{ width: `${progress}%` }}
+            />
           </div>
-          <p className="claura-preloader__text">Crafting your experience...</p>
+          <div className="claura-preloader__meta">
+            <p className="claura-preloader__text">{statusText}</p>
+            <span className="claura-preloader__percent">{progress}%</span>
+          </div>
         </div>
       </div>
     </div>
