@@ -35,7 +35,7 @@ export default function SolutionIntro({ tab }) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const holdMs = prefersReducedMotion ? 250 : 1450;
+    const holdMs = prefersReducedMotion ? 250 : 3000;
     const exitTimer = setTimeout(() => setPhase('exit'), holdMs);
     const doneTimer = setTimeout(() => setPhase('done'), holdMs + 650);
 
