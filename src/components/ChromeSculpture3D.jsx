@@ -43,7 +43,7 @@ export default function ChromeSculpture3D({ className = '' }) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    camera.position.set(0, 0, 7.2);
 
     // Procedural studio lightboxes for liquid-chrome reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -251,8 +251,8 @@ export default function ChromeSculpture3D({ className = '' }) {
       }
 
       // Subtle camera & root parallax + scroll depth transformation
-      camera.position.x = pointer.x * 0.35;
-      camera.position.y = -pointer.y * 0.25 - scrollFactor * 0.35;
+      camera.position.x = pointer.x * 0.4;
+      camera.position.y = -pointer.y * 0.28 - scrollFactor * 0.35;
       camera.lookAt(0, 0, 0);
 
       root.rotation.y = pointer.x * 0.26;
