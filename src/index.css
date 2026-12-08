@@ -8,6 +8,28 @@
   }
 }
 
+/* 3D Page Transition Entrance */
+@keyframes clarioPageEnter3D {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(2.2deg) translateY(14px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0px) scale(1);
+  }
+}
+
+.clario-page-3d {
+  animation: clarioPageEnter3D 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clario-page-3d {
+    animation: none !important;
+  }
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

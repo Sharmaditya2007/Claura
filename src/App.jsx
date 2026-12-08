@@ -113,7 +113,7 @@ export default function App() {
         />
 
         <main className="flex-1 lg:pl-64 min-w-0 relative z-10">
-          <div className="pt-20 lg:pt-10 pb-14 px-5 sm:px-8 lg:px-10 max-w-6xl mx-auto w-full">
+          <div key={activeTab} className="clario-page-3d pt-20 lg:pt-10 pb-14 px-5 sm:px-8 lg:px-10 max-w-6xl mx-auto w-full">
             {activeTab === 'dashboard' && (
               <Dashboard
                 progress={progress}
